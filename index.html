@@ -6,44 +6,45 @@
 <title>Calendario del Club</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  body { background-color: #0b223f; color: white; padding: 10px; }
+  body { background-color: #0b223f; color: white; padding: 8px; }
   
   /* Encabezado con borde verde */
   .header-box {
     border: 2px solid #2ee573;
     border-radius: 10px;
-    padding: 12px;
+    padding: 10px 6px;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     background-color: #08182e;
   }
-  .header-box h2 { font-size: 16px; margin-bottom: 10px; }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+  .header-box h2 { font-size: 15px; margin-bottom: 8px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
   .nav-btn {
     background: transparent;
     border: 1px solid #2ee573;
     color: white;
-    padding: 6px 10px;
+    padding: 5px 6px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
+    min-width: 58px;
   }
   .nav-btn:hover { background-color: rgba(46, 229, 115, 0.2); }
-  .month-title { font-weight: bold; font-size: 15px; line-height: 1.2; }
+  .month-title { font-weight: bold; font-size: 14px; line-height: 1.2; }
 
   /* Cuadrícula de días */
   .weekdays, .days-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 3px;
     text-align: center;
   }
-  .weekdays { font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #8ab4e8; }
+  .weekdays { font-size: 10px; font-weight: bold; margin-bottom: 5px; color: #8ab4e8; }
   .day-cell {
     border: 1px solid #1e4270;
     border-radius: 5px;
-    min-height: 65px;
-    padding: 4px 2px;
+    min-height: 60px;
+    padding: 4px 1px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -56,12 +57,12 @@
   .day-cell.selected { background-color: #061324; border-color: #ffffff; }
   
   .day-num { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
-  .dots { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .dots { display: flex; flex-direction: column; gap: 3px; align-items: center; }
   .dot { width: 4px; height: 4px; background-color: #2ee573; border-radius: 50%; }
 
   /* Caja de detalles del evento abajo */
   .event-details {
-    margin-top: 12px;
+    margin-top: 10px;
     border: 1px solid #2ee573;
     border-radius: 8px;
     padding: 10px;
@@ -79,7 +80,7 @@
     <div class="nav-row">
       <button class="nav-btn" onclick="changeMonth(-1)">‹<br>Anterior</button>
       <div class="month-title" id="monthYear"></div>
-      <button class="nav-btn" onclick="changeMonth(1)">Siguiente<br>›</button>
+      <button class="nav-btn" onclick="changeMonth(1)">›<br>Siguiente</button>
     </div>
   </div>
 
