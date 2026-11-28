@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario del Club</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background-color: #0e76a8; color: white; padding: 10px; }
+  
+  /* Encabezado con borde verde */
+  .header-box {
+    border: 2px solid #2ee573;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    background-color: #0c6590;
+  }
+  .header-box h2 { font-size: 16px; margin-bottom: 10px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid #2ee573;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .nav-btn:hover { background-color: rgba(46, 229, 115, 0.2); }
+  .month-title { font-weight: bold; font-size: 15px; line-height: 1.2; }
+
+  /* Cuadrícula de días */
+  .weekdays, .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+  .weekdays { font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #cceeff; }
+  .day-cell {
+    border: 1px solid #3598c7;
+    border-radius: 5px;
+    min-height: 65px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background-color: #1182b8;
+  }
+  .day-cell:hover { background-color: #1695d1; }
+  .day-cell.empty { border: none; background: transparent; cursor: default; }
+  .day-cell.today { border: 2px solid #2ee573; }
+  .day-cell.selected { background-color: #084c6e; border-color: #ffffff; }
+  
+  .day-num { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+  .dots { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .dot { width: 4px; height: 4px; background-color: white; border-radius: 50%; }
+
+  /* Caja de detalles del evento abajo */
+  .event-details {
+    margin-top: 12px;
+    border: 1px solid #2ee573;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #0c6590;
+    font-size: 12px;
+  }
+  .event-details h3 { font-size: 13px; color: #2ee573; margin-bottom: 5px; }
+  .event-item { margin-bottom: 4px; padding-left: 8px; border-left: 2px solid white; }
+</style>
+</head>
+<body>
+
+  <div class="header-box">
+    <h2>Calendario del Club</h2>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="changeMonth(-1)">‹<br>Anterior</button>
+      <div class="month-title" id="monthYear"></div>
+      <button class="nav-btn" onclick="changeMonth(1)">Siguiente<br>›</button>
+    </div>
+  </div>
+
+  <div class="weekdays">
+    <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+  </div>
+  <div class="days-grid" id="daysGrid"></div>
+
+  <div class="event-details" id="eventDetails">
+    <h3>Eventos del día</h3>
+    <p>Haz clic en un día para ver los torneos.</p>
+  </div>
+
+<script>
+  // ==========================================
+  // AQUÍ AGREGAS TUS EVENTOS (Formato: "AAAA-MM-DD")
+  // Cada texto dentro de los corchetes crea un puntito blanco en ese día
+  // ==========================================
+  const eventos = {
+    "2026-11-28": ["18:00 - Torneo Arena Blitz", "21:00 - Batalla por Equipos"],
+    "2026-12-01": ["19:00 - Torneo Semanal Rápidas"],
+    "2026-12-05": ["17:00 - Copa del Club", "20:00 - Simultáneas", "22:00 - Bala Nocturno"]
+  };
+
+  let currentDate = new Date();
+  const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+  function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    document.getElementById("monthYear").innerHTML = `${months[month]}<br>${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const grid = document.getElementById("daysGrid");
+    grid.innerHTML = "";
+
+    const today = new Date();
+
+    for (let i = 0; i < firstDay; i++) {
+      grid.innerHTML += `<div class="day-cell empty"></div>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dayEvents = eventos[dateKey] || [];
+      
+      let isToday = (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) ? "today" : "";
+      let dotsHTML = dayEvents.map(() => `<div class="dot"></div>`).join("");
+
+      const cell = document.createElement("div");
+      cell.className = `day-cell ${isToday}`;
+      cell.innerHTML = `<div class="day-num">${day}</div><div class="dots">${dotsHTML}</div>`;
+      cell.onclick = () => showEvents(dateKey, day, months[month], cell);
+      grid.appendChild(cell);
+    }
+  }
+
+  function showEvents(dateKey, day, monthName, cellElement) {
+    document.querySelectorAll(".day-cell").forEach(c => c.classList.remove("selected"));
+    cellElement.classList.add("selected");
+
+    const box = document.getElementById("eventDetails");
+    const list = eventos[dateKey];
+    if (list && list.length > 0) {
+      box.innerHTML = `<h3>${day} de ${monthName}</h3>` + list.map(ev => `<div class="event-item">${ev}</div>`).join("");
+    } else {
+      box.innerHTML = `<h3>${day} de ${monthName}</h3><p>Sin eventos programados.</p>`;
+    }
+  }
+
+  function changeMonth(step) {
+    currentDate.setMonth(currentDate.getMonth() + step);
+    renderCalendar();
+  }
+
+  renderCalendar();
+</script>
+</body>
+</html>
