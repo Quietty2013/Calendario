@@ -6,7 +6,7 @@
 <title>Calendario del Club</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  body { background-color: #0e76a8; color: white; padding: 10px; }
+  body { background-color: #0b223f; color: white; padding: 10px; }
   
   /* Encabezado con borde verde */
   .header-box {
@@ -15,7 +15,7 @@
     padding: 12px;
     text-align: center;
     margin-bottom: 12px;
-    background-color: #0c6590;
+    background-color: #08182e;
   }
   .header-box h2 { font-size: 16px; margin-bottom: 10px; }
   .nav-row { display: flex; justify-content: space-between; align-items: center; }
@@ -38,9 +38,9 @@
     gap: 4px;
     text-align: center;
   }
-  .weekdays { font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #cceeff; }
+  .weekdays { font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #8ab4e8; }
   .day-cell {
-    border: 1px solid #3598c7;
+    border: 1px solid #1e4270;
     border-radius: 5px;
     min-height: 65px;
     padding: 4px 2px;
@@ -48,16 +48,16 @@
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    background-color: #1182b8;
+    background-color: #0f2c52;
   }
-  .day-cell:hover { background-color: #1695d1; }
+  .day-cell:hover { background-color: #163b6b; }
   .day-cell.empty { border: none; background: transparent; cursor: default; }
   .day-cell.today { border: 2px solid #2ee573; }
-  .day-cell.selected { background-color: #084c6e; border-color: #ffffff; }
+  .day-cell.selected { background-color: #061324; border-color: #ffffff; }
   
   .day-num { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
   .dots { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-  .dot { width: 4px; height: 4px; background-color: white; border-radius: 50%; }
+  .dot { width: 4px; height: 4px; background-color: #2ee573; border-radius: 50%; }
 
   /* Caja de detalles del evento abajo */
   .event-details {
@@ -65,11 +65,11 @@
     border: 1px solid #2ee573;
     border-radius: 8px;
     padding: 10px;
-    background-color: #0c6590;
+    background-color: #08182e;
     font-size: 12px;
   }
   .event-details h3 { font-size: 13px; color: #2ee573; margin-bottom: 5px; }
-  .event-item { margin-bottom: 4px; padding-left: 8px; border-left: 2px solid white; }
+  .event-item { margin-bottom: 4px; padding-left: 8px; border-left: 2px solid #2ee573; }
 </style>
 </head>
 <body>
@@ -94,14 +94,10 @@
   </div>
 
 <script>
-  // ==========================================
-  // AQUÍ AGREGAS TUS EVENTOS (Formato: "AAAA-MM-DD")
-  // Cada texto dentro de los corchetes crea un puntito blanco en ese día
-  // ==========================================
   const eventos = {
-    "2026-11-28": ["18:00 - Torneo Arena Blitz", "21:00 - Batalla por Equipos"],
-    "2026-12-01": ["19:00 - Torneo Semanal Rápidas"],
-    "2026-12-05": ["17:00 - Copa del Club", "20:00 - Simultáneas", "22:00 - Bala Nocturno"]
+    "2026-12-01": ["Partidas presenciales (evaluado)"],
+    "2026-12-02": ["Partidas presenciales (evaluado)"],
+    "2026-12-04": ["Torneo virtual (Blitz 5 mins)"]
   };
 
   let currentDate = new Date();
