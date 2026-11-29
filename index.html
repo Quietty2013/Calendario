@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calendario del Club</title>
@@ -21,13 +24,13 @@
   .day-cell.today { border: 2px solid #2ee573; }
   .day-cell.selected { background-color: #061324; border-color: #ffffff; }
   .day-num { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
-  .dots { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+  .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 24px; }
   .dot { width: 4px; height: 4px; background-color: #2ee573; border-radius: 50%; }
-  .dot.holiday { background-color: #ffd700; }
+  .dot.dorado { background-color: #ffd700; }
   .event-details { margin-top: 10px; border: 1px solid #2ee573; border-radius: 8px; padding: 10px; background-color: #08182e; font-size: 12px; }
   .event-details h3 { font-size: 13px; color: #2ee573; margin-bottom: 5px; }
   .event-item { margin-bottom: 4px; padding-left: 8px; border-left: 2px solid #2ee573; }
-  .event-item.holiday-item { border-left-color: #ffd700; color: #ffe680; }
+  .event-item.dorado { border-left-color: #ffd700; color: #ffe680; }
 </style>
 </head>
 <body>
@@ -37,7 +40,7 @@
       <button class="nav-btn" onclick="changeMonth(-1)">‹<br>Anterior</button>
       <div class="month-title">
         <span id="monthName"></span><br>
-        <input type="text" id="yearInput" class="year-input" maxlength="4" onchange="goToYear(this.value)" onkeydown="if(event.key==='Enter') this.blur()" title="Escribe un año y presiona Enter">
+        <input type="text" id="yearInput" class="year-input" maxlength="4" onchange="goToYear(this.value)" onkeydown="if(event.key==='Enter') this.blur()">
       </div>
       <button class="nav-btn" onclick="changeMonth(1)">›<br>Siguiente</button>
     </div>
@@ -47,27 +50,33 @@
   <div class="event-details" id="eventDetails"><h3>Eventos del día</h3><p>Haz clic en un día para ver los torneos.</p></div>
 
 <script>
-  // DORADOS: Feriados anuales ("DD/MM") y eventos históricos únicos ("DD/MM/AAAA")
-  const feriados = {
-    "01/01": ["🎉 Año Nuevo"],
-    "08/03": ["🌸 Día Internacional de la Mujer"],
-    "31/03": ["🏳️‍⚧️ Día Internacional de la Visibilidad Trans"],
-    "12/10": ["🌎 Día del Respeto a la Diversidad Cultural"],
-    "19/11": ["👔 Día Internacional del Hombre"],
-    "24/12": ["🎄 Nochebuena"],
-    "25/12": ["🎅 Navidad"],
-    "31/12": ["🥂 Fiesta de Fin de Año"]
-  };
+  // LISTA ÚNICA: Podés repetir la misma fecha las veces que quieras (hasta 6 por día)
+  // Formato: ["DD/MM", "Texto", "dorado"] -> Se repite todos los años
+  // Formato: ["DD/MM/AAAA", "Texto", "dorado"] -> Histórico de un solo año en dorado
+  // Formato: ["DD/MM/AAAA", "Texto", "verde"] -> Torneo normal en verde
+  const listaEventos = [
+    ["01/01", "🎉 Año Nuevo", "dorado"],
+    ["08/03", "🌸 Día Internacional de la Mujer", "dorado"],
+    ["31/03", "🏳️‍⚧️ Día Internacional de la Visibilidad Trans", "dorado"],
+    ["12/10", "🌎 Día del Respeto a la Diversidad Cultural", "dorado"],
+    ["19/11", "👔 Día Internacional del Hombre", "dorado"],
+    ["24/12", "🎄 Nochebuena", "dorado"],
+    ["25/12", "🎅 Navidad", "dorado"],
+    ["31/12", "🥂 Fiesta de Fin de Año", "dorado"],
 
-  // VERDES: Torneos y eventos normales del club ("DD/MM/AAAA")
-  const eventos = {
-    "01/12/2026": ["Partidas presenciales (evaluado)"],
-    "02/12/2026": ["Partidas presenciales (evaluado)"],
-    "04/12/2026": ["Torneo virtual (Blitz 5 mins)"],
-    "07/12/2026": ["Boda (con Will) a las 5 p.m."],
-    "11/12/2026": ["Torneo virtual (Blitz 5 mins)"],
-    "14/12/2026": ["Torneo virtual (Bala 2 + 1)"]
-  };
+    ["25/12/1", "🕊️ Nacimiento del niño Jesús", "dorado"],
+    ["01/01/1000", "🕊️ Milenio Nuevo", "dorado"],
+    ["01/01/2000", "🥂 Milenio Nuevo", "dorado"],
+    ["21/09/2026", "🕊️ Día del Perdón (Yom Kipur)", "dorado"],
+    ["11/10/2027", "🕊️ Día del Perdón (Yom Kipur)", "dorado"],
+
+    ["01/12/2026", "Partidas presenciales (evaluado)", "verde"],
+    ["02/12/2026", "Partidas presenciales (evaluado)", "verde"],
+    ["04/12/2026", "Torneo virtual (Blitz 5 mins)", "verde"],
+    ["07/12/2026", "Boda (con Will) a las 5 p.m.", "verde"],
+    ["11/12/2026", "Torneo virtual (Blitz 5 mins)", "verde"],
+    ["14/12/2026", "Torneo virtual (Bala 2 + 1)", "verde"]
+  ];
 
   let currentDate = new Date();
   const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
@@ -85,14 +94,18 @@
     const firstDay = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate();
     const grid = document.getElementById("daysGrid"); grid.innerHTML = "";
     const today = new Date();
+
     for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div class="day-cell empty"></div>';
+
     for (let day = 1; day <= daysInMonth; day++) {
       const mm = String(month + 1).padStart(2, '0'), dd = String(day).padStart(2, '0');
-      const keyAnual = dd + "/" + mm;
-      const keyExacta = dd + "/" + mm + "/" + year;
-      const h = [...(feriados[keyAnual] || []), ...(feriados[keyExacta] || [])];
-      const e = eventos[keyExacta] || [];
-      let dots = h.map(() => '<div class="dot holiday"></div>').join("") + e.map(() => '<div class="dot"></div>').join("");
+      const anual = dd + "/" + mm;
+      const exacta = dd + "/" + mm + "/" + year;
+
+      // Busca todos los eventos que coincidan (sin pisarse nunca)
+      const delDia = listaEventos.filter(ev => ev[0] === anual || ev[0] === exacta).slice(0, 6);
+      const dots = delDia.map(ev => '<div class="dot ' + ev[2] + '"></div>').join("");
+
       const cell = document.createElement("div");
       cell.className = "day-cell" + (day === today.getDate() && month === today.getMonth() && year === today.getFullYear() ? " today" : "");
       cell.innerHTML = '<div class="day-num">' + day + '</div><div class="dots">' + dots + '</div>';
@@ -100,7 +113,9 @@
         document.querySelectorAll(".day-cell").forEach(c => c.classList.remove("selected"));
         cell.classList.add("selected");
         const box = document.getElementById("eventDetails");
-        box.innerHTML = (h.length || e.length) ? "<h3>" + day + " de " + months[month] + "</h3>" + h.map(x => '<div class="event-item holiday-item">' + x + '</div>').join("") + e.map(x => '<div class="event-item">' + x + '</div>').join("") : "<h3>" + day + " de " + months[month] + "</h3><p>Sin eventos.</p>";
+        box.innerHTML = delDia.length
+          ? "<h3>" + day + " de " + months[month] + "</h3>" + delDia.map(ev => '<div class="event-item ' + ev[2] + '">' + ev[1] + '</div>').join("")
+          : "<h3>" + day + " de " + months[month] + "</h3><p>Sin eventos.</p>";
       };
       grid.appendChild(cell);
     }
@@ -110,4 +125,5 @@
 </script>
 </body>
 </html>
+
 
