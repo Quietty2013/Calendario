@@ -50,10 +50,6 @@
   <div class="event-details" id="eventDetails"><h3>Eventos del día</h3><p>Haz clic en un día para ver los torneos.</p></div>
 
 <script>
-  // LISTA ÚNICA: Podés repetir la misma fecha las veces que quieras (hasta 6 por día)
-  // Formato: ["DD/MM", "Texto", "dorado"] -> Se repite todos los años
-  // Formato: ["DD/MM/AAAA", "Texto", "dorado"] -> Histórico de un solo año en dorado
-  // Formato: ["DD/MM/AAAA", "Texto", "verde"] -> Torneo normal en verde
   const listaEventos = [
     ["01/01", "🎉 Año Nuevo", "dorado"],
     ["08/03", "🌸 Día Internacional de la Mujer", "dorado"],
@@ -102,7 +98,6 @@
       const anual = dd + "/" + mm;
       const exacta = dd + "/" + mm + "/" + year;
 
-      // Busca todos los eventos que coincidan (sin pisarse nunca)
       const delDia = listaEventos.filter(ev => ev[0] === anual || ev[0] === exacta).slice(0, 6);
       const dots = delDia.map(ev => '<div class="dot ' + ev[2] + '"></div>').join("");
 
@@ -125,5 +120,4 @@
 </script>
 </body>
 </html>
-
 
