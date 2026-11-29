@@ -51,26 +51,28 @@
 
 <script>
   const listaEventos = [
-    ["01/01", "🎉 Año Nuevo", "dorado"],
-    ["08/03", "🌸 Día Internacional de la Mujer", "dorado"],
-    ["31/03", "🏳️‍⚧️ Día Internacional de la Visibilidad Trans", "dorado"],
-    ["12/10", "🌎 Día del Respeto a la Diversidad Cultural", "dorado"],
-    ["19/11", "👔 Día Internacional del Hombre", "dorado"],
-    ["24/12", "🎄 Nochebuena", "dorado"],
-    ["25/12", "🎅 Navidad", "dorado"],
-    ["31/12", "🥂 Fiesta de Fin de Año", "dorado"],
+    { fecha: "01/01", texto: "🎉 Año Nuevo", color: "dorado" },
+    { fecha: "08/03", texto: "🌸 Día Internacional de la Mujer", color: "dorado" },
+    { fecha: "31/03", texto: "🏳️‍⚧️ Día Internacional de la Visibilidad Trans", color: "dorado" },
+    { fecha: "12/10", texto: "🌎 Día del Respeto a la Diversidad Cultural", color: "dorado" },
+    { fecha: "19/11", texto: "👔 Día Internacional del Hombre", color: "dorado" },
+    { fecha: "24/12", texto: "🎄 Nochebuena", color: "dorado" },
+    { fecha: "25/12", texto: "🎅 Navidad", color: "dorado" },
+    { fecha: "31/12", texto: "🥂 Fiesta de Fin de Año", color: "dorado" },
 
-    ["25/12/1", "🕊️ Nacimiento del niño Jesús", "dorado"],
-    ["01/01/1000", "🕊️ Milenio Nuevo", "dorado"],
-    ["01/01/2000", "🥂 Milenio Nuevo", "dorado"],
-    
-    ["01/12/2026", "Partidas presenciales (evaluado)", "verde"],
-    ["02/12/2026", "Partidas presenciales (evaluado)", "verde"],
-    ["04/12/2026", "Torneo virtual (Blitz 5 mins)", "verde"],
-    ["07/12/2026", "Boda (con Will) a las 5 p.m.", "verde"],
-    ["07/12/2026", "Prueba para comprobar el funcionamiento de doble eventos en un dia a las 8 p.m.", "verde"],
-    ["11/12/2026", "Torneo virtual (Blitz 5 mins)", "verde"],
-    ["14/12/2026", "Torneo virtual (Bala 2 + 1)", "verde"]
+    { fecha: "25/12/1", texto: "🕊️ Nacimiento del niño Jesús", color: "dorado" },
+    { fecha: "01/01/1000", texto: "🕊️ Milenio Nuevo", color: "dorado" },
+    { fecha: "01/01/2000", texto: "🥂 Milenio Nuevo", color: "dorado" },
+    { fecha: "21/09/2026", texto: "🕊️ Día del Perdón (Yom Kipur)", color: "dorado" },
+    { fecha: "11/10/2027", texto: "🕊️ Día del Perdón (Yom Kipur)", color: "dorado" },
+
+    { fecha: "01/12/2026", texto: "Partidas presenciales (evaluado)", color: "verde" },
+    { fecha: "02/12/2026", texto: "Partidas presenciales (evaluado)", color: "verde" },
+    { fecha: "04/12/2026", texto: "Torneo virtual (Blitz 5 mins)", color: "verde" },
+    { fecha: "07/12/2026", texto: "Boda (con Will) a las 5 p.m.", color: "verde" },
+    { fecha: "07/12/2026", texto: "Celebración de la boda a las 8 p.m.", color: "verde" },
+    { fecha: "11/12/2026", texto: "Torneo virtual (Blitz 5 mins)", color: "verde" },
+    { fecha: "14/12/2026", texto: "Torneo virtual (Bala 2 + 1)", color: "verde" }
   ];
 
   let currentDate = new Date();
@@ -97,8 +99,8 @@
       const anual = dd + "/" + mm;
       const exacta = dd + "/" + mm + "/" + year;
 
-      const delDia = listaEventos.filter(ev => ev[0] === anual || ev[0] === exacta).slice(0, 6);
-      const dots = delDia.map(ev => '<div class="dot ' + ev[2] + '"></div>').join("");
+      const delDia = listaEventos.filter(ev => ev.fecha === anual || ev.fecha === exacta).slice(0, 6);
+      const dots = delDia.map(ev => '<div class="dot ' + ev.color + '"></div>').join("");
 
       const cell = document.createElement("div");
       cell.className = "day-cell" + (day === today.getDate() && month === today.getMonth() && year === today.getFullYear() ? " today" : "");
@@ -108,7 +110,7 @@
         cell.classList.add("selected");
         const box = document.getElementById("eventDetails");
         box.innerHTML = delDia.length
-          ? "<h3>" + day + " de " + months[month] + "</h3>" + delDia.map(ev => '<div class="event-item ' + ev[2] + '">' + ev[1] + '</div>').join("")
+          ? "<h3>" + day + " de " + months[month] + "</h3>" + delDia.map(ev => '<div class="event-item ' + ev.color + '">' + ev.texto + '</div>').join("")
           : "<h3>" + day + " de " + months[month] + "</h3><p>Sin eventos.</p>";
       };
       grid.appendChild(cell);
